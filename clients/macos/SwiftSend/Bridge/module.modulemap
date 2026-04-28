@@ -1,0 +1,4 @@
+module SwiftSendFFI {
+    header "SwiftSendFFI.h"
+    export *
+}

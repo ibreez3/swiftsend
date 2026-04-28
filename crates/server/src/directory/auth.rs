@@ -113,7 +113,8 @@ mod tests {
     #[test]
     fn test_expired_token() {
         let auth = AuthService::new();
-        let token = auth.generate_token("t1", "a", "b", 0, "p2p");
+        let token = auth.generate_token("t1", "a", "b", 1, "p2p");
+        std::thread::sleep(std::time::Duration::from_secs(2));
         assert!(auth.verify_token(&token).is_err());
     }
 

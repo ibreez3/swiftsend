@@ -19,7 +19,7 @@
 
 ---
 
-## Phase 1: Rust Core — identity 模块
+## Phase 1: Rust Core — identity 模块 `DONE`
 
 | # | 任务 | 产出 |
 |---|------|------|
@@ -33,7 +33,7 @@
 
 ---
 
-## Phase 2: Rust Core — transport 模块
+## Phase 2: Rust Core — transport 模块 `DONE`
 
 | # | 任务 | 产出 |
 |---|------|------|
@@ -49,7 +49,7 @@
 
 ---
 
-## Phase 3: Rust Core — protocol 模块
+## Phase 3: Rust Core — protocol 模块 `DONE`
 
 | # | 任务 | 产出 |
 |---|------|------|
@@ -66,7 +66,7 @@
 
 ---
 
-## Phase 4: Rust Core — signaling 模块
+## Phase 4: Rust Core — signaling 模块 `DONE`
 
 | # | 任务 | 产出 |
 |---|------|------|
@@ -81,7 +81,7 @@
 
 ---
 
-## Phase 5: Server — Directory 服务
+## Phase 5: Server — Directory 服务 `DONE`
 
 | # | 任务 | 产出 |
 |---|------|------|
@@ -98,7 +98,7 @@
 
 ---
 
-## Phase 6: Server — Relay 服务
+## Phase 6: Server — Relay 服务 `STUB`
 
 | # | 任务 | 产出 |
 |---|------|------|

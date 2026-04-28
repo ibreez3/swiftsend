@@ -57,3 +57,39 @@ pub extern "C" fn swiftsend_generate_keypair() -> *mut c_char {
     });
     string_to_c_str(json.to_string())
 }
+
+#[no_mangle]
+pub extern "C" fn swiftsend_register(nickname: *const c_char) -> *mut c_char {
+    let nickname = c_str_to_string(nickname).unwrap_or_default();
+    string_to_c_str(serde_json::json!({"nickname": nickname}).to_string())
+}
+
+#[no_mangle]
+pub extern "C" fn swiftsend_get_user_id() -> *mut c_char {
+    string_to_c_str(String::new())
+}
+
+#[no_mangle]
+pub extern "C" fn swiftsend_get_nickname() -> *mut c_char {
+    string_to_c_str(String::new())
+}
+
+#[no_mangle]
+pub extern "C" fn swiftsend_get_online_peers() -> *mut c_char {
+    string_to_c_str("[]".to_string())
+}
+
+#[no_mangle]
+pub extern "C" fn swiftsend_send_file(_peer_id: *const c_char, _file_path: *const c_char) -> *mut c_char {
+    string_to_c_str(String::new())
+}
+
+#[no_mangle]
+pub extern "C" fn swiftsend_cancel_transfer(_transfer_id: *const c_char) -> i32 {
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn swiftsend_heartbeat() -> i32 {
+    0
+}
