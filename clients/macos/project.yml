@@ -1,0 +1,48 @@
+name: SwiftSend
+options:
+  bundleIdPrefix: com.swiftsend
+  deploymentTarget:
+    macOS: "12.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "12.0"
+    GENERATE_INFOPLIST_FILE: NO
+    INFOPLIST_FILE: SwiftSend/Info.plist
+    CODE_SIGN_ENTITLEMENTS: SwiftSend/SwiftSend.entitlements
+    ENABLE_PREVIEWS: true
+    LIBRARY_SEARCH_PATHS:
+      - "$(PROJECT_DIR)/../../target/debug"
+    OTHER_LDFLAGS:
+      - "-lswiftsend_core"
+    LD_RUNPATH_SEARCH_PATHS:
+      - "@executable_path/../Frameworks"
+      - "@executable_path/../../target/debug"
+
+targets:
+  SwiftSend:
+    type: application
+    platform: macOS
+    sources:
+      - path: SwiftSend
+        excludes:
+          - "Bridge/module.modulemap"
+          - "Bridge/SwiftSendFFI.h"
+          - "Bridge/SwiftSend-Bridging-Header.h"
+      - path: SwiftSend/Views
+      - path: SwiftSend/ViewModels
+      - path: SwiftSend/Bridge/SwiftSendBridge.swift
+    resources:
+      - path: SwiftSend/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.swiftsend.app
+        PRODUCT_NAME: SwiftSend
+        INFOPLIST_FILE: SwiftSend/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SwiftSend/SwiftSend.entitlements
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/SwiftSend/Bridge"
+        SWIFT_OBJC_BRIDGING_HEADER: SwiftSend/Bridge/SwiftSend-Bridging-Header.h
