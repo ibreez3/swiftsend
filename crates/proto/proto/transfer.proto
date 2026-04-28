@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package swiftsend.transfer;
+
+message HandshakeRequest {
+  string transfer_id = 1;
+  string auth_token = 2;
+  string from_user_id = 3;
+  FileInfo file_info = 4;
+  TransferConfig config = 5;
+}
+
+message HandshakeResponse {
+  bool accept = 1;
+  string reject_reason = 2;
+  TransferConfig config = 3;
+}
+
+message FileInfo {
+  string name = 1;
+  uint64 size = 2;
+  int64 mtime = 3;
+  string sha256 = 4;
+  bool is_archive = 5;
+}
+
+message TransferConfig {
+  uint32 chunk_size = 1; // bytes, default 4MB
+  uint32 max_concurrent_streams = 2;
+}
+
+message ChunkHeader {
+  uint32 chunk_index = 1;
+  uint64 offset = 2;
+  uint32 length = 3;
+}
+
+message FileFooter {
+  string sha256 = 1;
+  uint64 total_size = 2;
+}
+
+message ResumeRequest {
+  string transfer_id = 1;
+  bytes received_bitmap = 2;
+}
+
+message ResumeResponse {
+  bool ok = 1;
+  uint32 total_chunks = 2;
+}
+
+message ControlMessage {
+  oneof msg {
+    PauseMessage pause = 1;
+    ResumeMessage resume = 2;
+    CancelMessage cancel = 3;
+    ChunkAck chunk_ack = 4;
+    ChunkNack chunk_nack = 5;
+    ProgressMessage progress = 6;
+  }
+}
+
+message PauseMessage {}
+
+message ResumeMessage {}
+
+message CancelMessage {
+  string reason = 1;
+}
+
+message ChunkAck {
+  uint32 chunk_index = 1;
+}
+
+message ChunkNack {
+  uint32 chunk_index = 1;
+  string reason = 2;
+}
+
+message ProgressMessage {
+  uint64 bytes_sent = 1;
+  uint64 bytes_total = 2;
+  uint32 chunks_completed = 3;
+  uint32 chunks_total = 4;
+}

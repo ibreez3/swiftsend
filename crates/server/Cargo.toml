@@ -1,0 +1,30 @@
+[package]
+name = "swiftsend-server"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "swiftsend-server"
+path = "src/main.rs"
+
+[dependencies]
+swiftsend-proto = { path = "../proto" }
+swiftsend-core = { path = "../core" }
+quinn = { workspace = true }
+rustls = { workspace = true }
+rcgen = { workspace = true }
+tokio = { workspace = true }
+prost = { workspace = true }
+tonic = { workspace = true }
+rusqlite = { workspace = true }
+sha2 = { workspace = true }
+ed25519-dalek = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }

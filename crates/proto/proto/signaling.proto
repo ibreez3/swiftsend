@@ -1,0 +1,129 @@
+syntax = "proto3";
+
+package swiftsend.signaling;
+
+service Directory {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc ListOnlinePeers(ListPeersRequest) returns (ListPeersResponse);
+  rpc RequestTransfer(TransferRequest) returns (TransferResponse);
+  rpc ReportTransferResult(TransferResultRequest) returns (TransferResultResponse);
+  rpc SubscribeEvents(SubscribeRequest) returns (stream PeerEvent);
+}
+
+message RegisterRequest {
+  bytes public_key = 1;
+  string mac_address = 2;
+  string nickname = 3;
+  string device_name = 4;
+}
+
+message RegisterResponse {
+  string user_id = 1;
+  bool is_new = 2;
+}
+
+message HeartbeatRequest {
+  string user_id = 1;
+  repeated Candidate candidates = 2;
+  string device_name = 3;
+}
+
+message HeartbeatResponse {
+  bool ok = 1;
+}
+
+message Candidate {
+  string ip = 1;
+  uint32 port = 2;
+  string network_type = 3; // "wired", "wifi", "virtual"
+  int32 priority = 4;
+}
+
+message ListPeersRequest {}
+
+message ListPeersResponse {
+  repeated PeerInfo peers = 1;
+}
+
+message PeerInfo {
+  string user_id = 1;
+  string nickname = 2;
+  string device_name = 3;
+  bool online = 4;
+  repeated Candidate candidates = 5;
+}
+
+message TransferRequest {
+  string from_user_id = 1;
+  string to_user_id = 2;
+  string file_name = 3;
+  uint64 file_size = 4;
+  uint32 file_count = 5;
+  string file_sha256 = 6;
+  bool is_archive = 7;
+}
+
+message TransferResponse {
+  string transfer_id = 1;
+  string auth_token = 2;
+  repeated Candidate peer_candidates = 3;
+  string relay_addr = 4;
+}
+
+message TransferResultRequest {
+  string transfer_id = 1;
+  string user_id = 2;
+  string status = 3; // "success", "failed", "canceled", "rejected"
+  string fail_reason = 4;
+  string mode = 5; // "p2p", "relay"
+  uint64 bytes_transferred = 6;
+}
+
+message TransferResultResponse {
+  bool ok = 1;
+}
+
+message SubscribeRequest {
+  string user_id = 1;
+}
+
+message PeerEvent {
+  oneof event {
+    PeerOnlineEvent peer_online = 1;
+    PeerOfflineEvent peer_offline = 2;
+    TransferIncomingEvent transfer_incoming = 3;
+    TransferAcceptedEvent transfer_accepted = 4;
+    TransferRejectedEvent transfer_rejected = 5;
+  }
+}
+
+message PeerOnlineEvent {
+  PeerInfo peer = 1;
+}
+
+message PeerOfflineEvent {
+  string user_id = 1;
+}
+
+message TransferIncomingEvent {
+  string transfer_id = 1;
+  string from_user_id = 2;
+  string from_nickname = 3;
+  string file_name = 4;
+  uint64 file_size = 5;
+  uint32 file_count = 6;
+  bool is_archive = 7;
+}
+
+message TransferAcceptedEvent {
+  string transfer_id = 1;
+  repeated Candidate peer_candidates = 2;
+  string auth_token = 3;
+  string relay_addr = 4;
+}
+
+message TransferRejectedEvent {
+  string transfer_id = 1;
+  string reason = 2;
+}
